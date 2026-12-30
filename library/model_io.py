@@ -294,6 +294,7 @@ def get_sai_model_spec_dataclass(
     hunyuan_image: str = None,
     anima: str = None,
     moss_image: str = None,
+    solstice: str = None,
     optional_metadata: dict[str, str] | None = None,
 ) -> sai_model_spec.ModelSpecMetadata:
     """
@@ -329,6 +330,8 @@ def get_sai_model_spec_dataclass(
         model_config["anima"] = anima
     if moss_image is not None:
         model_config["moss_image"] = moss_image
+    if solstice is not None:
+        model_config["solstice"] = solstice
     # Use the dataclass function directly
     return sai_model_spec.build_metadata_dataclass(
         state_dict,

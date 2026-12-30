@@ -85,6 +85,7 @@ ARCH_ANIMA_PREVIEW = "anima-preview"
 ARCH_ANIMA_UNKNOWN = "anima-unknown"
 ARCH_MOSS_IMAGE_BASE = "moss-image-base"
 ARCH_MOSS_IMAGE_UNKNOWN = "moss-image"
+ARCH_SOLSTICE = "solstice"
 
 ADAPTER_LORA = "lora"
 ADAPTER_TEXTUAL_INVERSION = "textual-inversion"
@@ -98,6 +99,7 @@ IMPL_LUMINA = "https://github.com/Alpha-VLLM/Lumina-Image-2.0"
 IMPL_HUNYUAN_IMAGE = "https://github.com/Tencent-Hunyuan/HunyuanImage-2.1"
 IMPL_ANIMA = "https://huggingface.co/circlestone-labs/Anima"
 IMPL_MOSS_IMAGE = "https://github.com/OpenMOSS/MOSS-Image"
+IMPL_SOLSTICE = "https://huggingface.co/ThalisAI/solstice-62m-pixel-art"
 
 PRED_TYPE_EPSILON = "epsilon"
 PRED_TYPE_V = "v"
@@ -238,6 +240,8 @@ def determine_architecture(
             arch = ARCH_MOSS_IMAGE_BASE
         else:
             arch = ARCH_MOSS_IMAGE_UNKNOWN
+    elif "solstice" in model_config:
+        arch = ARCH_SOLSTICE + "-" + model_config["solstice"]
     elif v2:
         arch = ARCH_SD_V2_768_V if v_parameterization else ARCH_SD_V2_512
     else:
@@ -274,6 +278,8 @@ def determine_implementation(
         return IMPL_ANIMA
     elif "moss_image" in model_config:
         return IMPL_MOSS_IMAGE
+    elif "solstice" in model_config:
+        return IMPL_SOLSTICE
     elif (lora and sdxl) or textual_inversion or is_stable_diffusion_ckpt:
         return IMPL_STABILITY_AI
     else:
@@ -356,6 +362,8 @@ def determine_resolution(
             or "moss_image" in model_config
         ):
             reso = (1024, 1024)
+        elif "solstice" in model_config:
+            reso = (32, 32)
         elif v2 and v_parameterization:
             reso = (768, 768)
         else:
@@ -447,10 +455,10 @@ def build_metadata_dataclass(
     # Use helper function for resolution
     resolution = determine_resolution(reso, sdxl, model_config, v2, v_parameterization)
 
-    # Handle prediction type - Flux models don't use prediction_type
+    # Handle prediction type - Flux and Solstice models don't use prediction_type
     model_config = model_config or {}
     prediction_type = None
-    if "flux" not in model_config:
+    if "flux" not in model_config and "solstice" not in model_config:
         if v_parameterization:
             prediction_type = PRED_TYPE_V
         else:

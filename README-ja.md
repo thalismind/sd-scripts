@@ -152,6 +152,7 @@ Stable Diffusion等の画像生成モデルの学習、モデルによる画像�
 * **HunyuanImage-2.1**
 * **Anima**
 * **MOSS-Image**
+* **Solstice 62M**（32x32 RGBA ドット絵、LoRA のみ）
 
 ### 機能
 
@@ -179,6 +180,7 @@ Stable Diffusion等の画像生成モデルの学習、モデルによる画像�
 * [HunyuanImage-2.1学習](./docs/hunyuan_image_train_network.md)
 * [Anima学習](./docs/anima_train_network.md)
 * [MOSS-Image学習](./docs/moss_image_train_network.md)
+* [Solstice学習](./docs/solstice_train_network.md)
 * [Fine-tuning](./docs/fine_tune.md)
 * [Textual Inversion学習](./docs/train_textual_inversion.md)
 * [ControlNet-LLLite学習](./docs/train_lllite_README-ja.md) / [英語版](./docs/train_lllite_README.md)

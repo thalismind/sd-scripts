@@ -149,6 +149,7 @@ If you find this project helpful, please consider supporting its development via
 * **HunyuanImage-2.1**
 * **Anima**
 * **MOSS-Image**
+* **Solstice 62M** (32x32 RGBA pixel art, LoRA only)
 
 ### Features
 
@@ -174,6 +175,7 @@ If you find this project helpful, please consider supporting its development via
 * [HunyuanImage-2.1 Training](./docs/hunyuan_image_train_network.md)
 * [Anima Training](./docs/anima_train_network.md)
 * [MOSS-Image Training](./docs/moss_image_train_network.md)
+* [Solstice Training](./docs/solstice_train_network.md)
 * [Fine-tuning](./docs/fine_tune.md)
 * [Textual Inversion Training](./docs/train_textual_inversion.md)
 * [ControlNet-LLLite Training](./docs/train_lllite_README.md) / [Japanese version](./docs/train_lllite_README-ja.md)
