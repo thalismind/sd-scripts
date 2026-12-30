@@ -125,9 +125,13 @@ accelerate launch --num_cpu_threads_per_process 1 solstice_train_network.py \
 
 The LoRA is saved in the format of the other Solstice tools: `<module>.A` and `<module>.B` tensors, with the rank and the alpha in the metadata. It can be used without conversion with `generate.py` of the [Solstice repository](https://huggingface.co/ThalisAI/solstice-62m-pixel-art). The other LoRA tools in `networks/` (merge, resize etc.) do not read this format. `--network_weights` and `--base_weights` accept these files.
 
+**Limitation:** training uses the T5Gemma text encoder only. LoRAs of named characters and of some styles can come out weak, or have no effect, with the smaller [Solstice Prism](https://huggingface.co/ThalisAI/solstice-prism-60m-t5gemma2b) text encoders. The trainer in the Solstice repository mixes the encoders to avoid this.
+
 <details>
 <summary>日本語</summary>
 
 LoRA は他の Solstice ツールと同じ形式（`<module>.A` と `<module>.B` のテンソル、rank と alpha はメタデータ）で保存されます。[Solstice のリポジトリ](https://huggingface.co/ThalisAI/solstice-62m-pixel-art)の `generate.py` で変換せずに使用できます。`networks/` の他の LoRA ツール（マージ、リサイズなど）はこの形式に対応していません。`--network_weights` と `--base_weights` にはこの形式のファイルを指定できます。
+
+**制限:** 学習には T5Gemma テキストエンコーダーのみを使います。より小さい [Solstice Prism](https://huggingface.co/ThalisAI/solstice-prism-60m-t5gemma2b) テキストエンコーダーでは、固有名を持つキャラクターや一部のスタイルの LoRA の効果が弱くなったり、失われたりすることがあります。Solstice リポジトリの学習スクリプトは、これを避けるために複数のエンコーダーを混ぜて学習します。
 
 </details>

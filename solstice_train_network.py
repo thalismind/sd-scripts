@@ -191,9 +191,10 @@ class SolsticeNetworkTrainer(train_network.NetworkTrainer):
         if text_encoder_outputs_list is not None:
             # caption dropout with cached outputs
             *outputs, caption_dropout_rates = text_encoder_outputs_list
-            dropped = torch.tensor([random.random() < rate for rate in caption_dropout_rates.tolist()])
+            dropped = [random.random() < rate for rate in caption_dropout_rates.tolist()]
+            dropped = torch.tensor(dropped, device=caption_dropout_rates.device)
             batch["text_encoder_outputs_list"] = [
-                torch.where(dropped.view(-1, *[1] * (output.ndim - 1)), uncond.cpu().to(output.dtype), output)
+                torch.where(dropped.view(-1, *[1] * (output.ndim - 1)), uncond.to(output), output)
                 for output, uncond in zip(outputs, self.uncond_te_outputs)
             ]
         return super().process_batch(batch, *args, **kwargs)
